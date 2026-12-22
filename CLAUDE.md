@@ -66,6 +66,8 @@ cd frontend && npm test                          # testy frontendu (Vitest); `np
 - Hooki: `guard-api.sh` (PreToolUse) blokuje `pip install`/`uv pip` oraz odczyt `.env` przez powłokę. Dopasowuje tekst
   całego polecenia, więc daje fałszywe alarmy, gdy takie słowa są w treści heredoca. `py-check.sh` (PostToolUse) robi
   `ruff format` + `ruff check` po edycji `.py` (wymaga `jq` i `uv`).
+- `pytest-on-test.sh` (PostToolUse) po edycji `.py` w `tests/` robi `uv run pytest --no-cov <plik>` i oddaje błędy agentowi.
+  `block-force-push.sh` (PreToolUse) blokuje wymuszony `git push` (`--force`, `-f`, `+refspec`).
 - `/api-review` uruchamia `check.py`, bierze `git diff` i przekazuje oba subagentowi `api-reviewer` (tylko odczyt).
 - `/commit-msg` proponuje komunikat commita (Conventional Commits) na podstawie `git diff --staged`; nie commituje.
 - CI: `.github/workflows/ci.yaml` uruchamia `check.py` przy PR-ach i pushach do `main`.
