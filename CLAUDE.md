@@ -69,6 +69,10 @@ cd frontend && npm test                          # testy frontendu (Vitest); `np
 - `pytest-on-test.sh` (PostToolUse) po edycji `.py` w `tests/` robi `uv run pytest --no-cov <plik>` i oddaje błędy agentowi.
   `block-force-push.sh` (PreToolUse) blokuje wymuszony `git push` (`--force`, `-f`, `+refspec`).
 - `/api-review` uruchamia `check.py`, bierze `git diff` i przekazuje oba subagentowi `api-reviewer` (tylko odczyt).
+- Subagent `api-planner` (tylko odczyt) przed implementacją przygotowuje plan: pliki do zmiany, sposób implementacji, przypadki
+  brzegowe i testy.
+- Subagent `reviewer` (tylko odczyt) przegląda kod w całym repo (frontend, hooki, Docker, CI, monitoring). Zmiany w API
+  ocenia `api-reviewer`.
 - `/commit-msg` proponuje komunikat commita (Conventional Commits) na podstawie `git diff --staged`; nie commituje.
 - CI: `.github/workflows/ci.yaml` uruchamia `check.py` przy PR-ach i pushach do `main`.
 - Wersja dla Copilota jest w `.github/` (instrukcje, hooki, agent, skill). Przy zmianie zasad aktualizuj ją razem z tym plikiem
